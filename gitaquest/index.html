@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="GitaQuest, a lightweight interactive Bhagavad Gita learning game by PrinceHacky.">
+<meta name="theme-color" content="#08120f">
+<link rel="icon" href="../prince-shah.webp" type="image/webp">
+<title>GitaQuest | PrinceHacky</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#07110e;--panel:#0d1d18;--panel2:#122820;--text:#f5ead0;--muted:#b8b59f;--gold:#e7b85a;--green:#6fcf97;--red:#d9897b;--line:#254338;--shadow:0 18px 60px #0008}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(circle at 20% 0%,#173d2d 0,#07110e 38%),linear-gradient(160deg,#07110e,#101d18);color:var(--text);font-family:Georgia,"Times New Roman",serif;min-height:100vh}
+button,select{font:inherit}
+button{cursor:pointer}
+.app{width:min(1100px,100%);margin:auto;padding:22px 18px 50px}
+.top{display:flex;justify-content:space-between;gap:14px;align-items:center;margin-bottom:20px}
+.brand{display:flex;gap:12px;align-items:center}
+.om{width:44px;height:44px;border:1px solid #d9ad5b66;border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:25px;background:#ffffff08}
+h1,h2,h3,p{margin-top:0}
+.brand h1{font-size:22px;margin:0}.brand p{font-size:12px;color:var(--muted);margin:3px 0 0}
+.actions{display:flex;gap:8px;align-items:center}
+select,.ghost,.primary{border:1px solid var(--line);border-radius:10px;background:#0d1d18;color:var(--text);padding:9px 12px}
+.primary{background:linear-gradient(135deg,#d99f42,#f0c967);color:#1b1408;border:0;font-weight:700}
+.ghost:hover,.primary:hover{filter:brightness(1.08)}
+.hero{padding:32px 28px;border:1px solid #d8af5a30;border-radius:22px;background:linear-gradient(145deg,#173b2d99,#0b1914dd);box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:300px;height:300px;right:-150px;top:-160px;border-radius:50%;border:1px solid #e6bd6740;box-shadow:0 0 80px #d8aa4630}
+.kicker{color:var(--gold);font-size:12px;letter-spacing:2px;text-transform:uppercase}
+.hero h2{font-size:clamp(30px,6vw,58px);line-height:.98;margin:10px 0 14px;max-width:720px}
+.hero p{max-width:700px;color:var(--muted);line-height:1.7}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+.stat{padding:15px;border:1px solid var(--line);border-radius:14px;background:#0c1b16}
+.stat b{display:block;color:var(--gold);font-size:22px}.stat span{font-size:11px;color:var(--muted)}
+.layout{display:grid;grid-template-columns:1.5fr .8fr;gap:18px;margin-top:18px}
+.card{border:1px solid var(--line);border-radius:18px;background:#0c1a16eF;padding:20px}
+.chapter-list{display:grid;gap:9px}
+.chapter{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px;border:1px solid #254338;border-radius:12px;background:#0e201a;color:var(--text);text-align:left;width:100%}
+.chapter.active{border-color:#d9ad5b88;background:#173326}
+.chapter small{color:var(--muted)}
+.progress{height:7px;background:#20362e;border-radius:99px;overflow:hidden;margin:8px 0 18px}.progress i{display:block;height:100%;background:linear-gradient(90deg,#6fcf97,#e7b85a);width:0}
+.dilemma{min-height:450px}
+.verse{border-left:3px solid var(--gold);padding:12px 15px;margin:18px 0;background:#e8c36a0d;color:#e9dfc4}
+.verse .sanskrit{font-size:20px;line-height:1.7}.verse .meaning{font-family:system-ui,sans-serif;color:var(--muted);font-size:13px;line-height:1.6;margin-top:8px}
+.choice{width:100%;padding:14px 15px;margin:7px 0;border:1px solid var(--line);border-radius:12px;background:#10251d;color:var(--text);text-align:left;transition:.15s}
+.choice:hover{transform:translateY(-1px);border-color:#e1b55f88}.choice.good{border-color:#65c98d;background:#123021}.choice.bad{border-color:#c7796c;background:#321b18}
+.choice b{display:block;font-size:14px}.choice span{display:block;color:var(--muted);font-size:12px;margin-top:5px;line-height:1.5}
+.feedback{margin-top:14px;padding:15px;border-radius:12px;background:#13251e;border:1px solid #335a49;line-height:1.6;color:#d8dfd3}
+.feedback strong{color:var(--gold)}
+.nav{display:flex;justify-content:space-between;gap:8px;margin-top:18px}
+.nav button{min-width:100px}
+.notice{font-size:11px;color:#989f91;line-height:1.5;margin-top:20px}
+.profile-bars{display:grid;gap:11px}.barline{font-family:system-ui,sans-serif;font-size:12px}.barline div{height:6px;background:#20362e;border-radius:9px;margin-top:5px}.barline i{display:block;height:100%;width:50%;background:#e0b258;border-radius:9px}
+.history{display:grid;gap:8px;margin-top:12px}.history div{padding:10px;border:1px solid #233c32;border-radius:10px;font-size:12px;color:var(--muted)}
+.achievements{display:grid;gap:8px}.badge{padding:10px;border:1px solid #3c4638;border-radius:10px;color:#9eaa9f;font-size:12px}.badge.unlocked{border-color:#a77e3e;color:#f0d08b;background:#241e0f}
+footer{text-align:center;color:#737f77;font-size:11px;margin-top:25px}
+@media(max-width:780px){.layout{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.hero{padding:25px 20px}.dilemma{min-height:0}.top{align-items:flex-start}.actions{flex-wrap:wrap;justify-content:flex-end}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top">
+<div class="brand"><div class="om">ॐ</div><div><h1>GitaQuest</h1><p>Learn wisdom through decisions</p></div></div>
+<div class="actions">
+<select id="lang" aria-label="Language">
+<option value="en">English</option><option value="hi">हिन्दी</option><option value="hinglish">Hinglish</option><option value="mr">मराठी</option>
+</select>
+<a class="ghost" href="../">Portfolio</a>
+</div>
+</header>
+
+<section class="hero">
+<div class="kicker">PrinceHacky learning game</div>
+<h2>What would you choose?</h2>
+<p>Step into short dilemmas inspired by ideas from the Bhagavad Gita. Choose a response, read the verse connection, and build your decision profile.</p>
+<div class="row"><button class="primary" id="startBtn">Start Quest</button><button class="ghost" id="dailyBtn">Daily Dilemma</button></div>
+</section>
+
+<div class="stats">
+<div class="stat"><b id="xp">0</b><span>XP</span></div><div class="stat"><b id="mastery">0%</b><span>Mastery</span></div><div class="stat"><b id="done">0/10</b><span>Dilemmas</span></div><div class="stat"><b id="streak">0</b><span>Day streak</span></div>
+</div>
+
+<div class="layout">
+<main class="card dilemma" id="game">
+<div class="kicker">Chapter <span id="chapterNo">1</span></div>
+<h2 id="title">Begin your quest</h2>
+<p id="scenario" style="line-height:1.8;color:var(--muted)">Choose Start Quest to enter the first dilemma.</p>
+<div id="verseBox" class="verse" hidden></div>
+<div id="choices"></div>
+<div id="feedback" class="feedback" hidden></div>
+<div class="nav"><button class="ghost" id="prevBtn">Previous</button><button class="primary" id="nextBtn">Next</button></div>
+</main>
+
+<aside>
+<div class="card">
+<div class="kicker">Quest path</div>
+<h3>Five chapters</h3>
+<div class="progress"><i id="pathProgress"></i></div>
+<div class="chapter-list" id="chapters"></div>
+</div>
+<div class="card" style="margin-top:18px">
+<div class="kicker">Decision profile</div>
+<div class="profile-bars" id="profile"></div>
+</div>
+<div class="card" style="margin-top:18px">
+<div class="kicker">Achievements</div>
+<div class="achievements" id="achievements"></div>
+</div>
+</aside>
+</div>
+
+<div class="card" style="margin-top:18px">
+<div class="kicker">Recent decisions</div>
+<div class="history" id="history"><div>No decisions yet.</div></div>
+</div>
+
+<p class="notice">GitaQuest is an educational game. The choices and practical explanations are learning interpretations, not replacements for studying the Bhagavad Gita or consulting a qualified teacher. Progress is saved locally in your browser.</p>
+<footer>GitaQuest · Built for the PrinceHacky learning portfolio</footer>
+</div>
+
+<script>
+const DATA=[
+{ch:1,title:"The difficult choice",scenario:"You have two important tasks. One is exciting but gives you praise. The other is less exciting but matters more. What guides your choice?",verse:["कर्मण्येवाधिकारस्ते मा फलेषु कदाचन","You have a right to action, not to the fruits of action."],choices:[["Focus on the meaningful duty","Choose the task because it is your responsibility, not because of praise.","duty"],["Choose the task that gets more praise","Let the reward decide what matters.","reward"],["Avoid both until someone chooses","Delay the decision so you do not have to face it.","avoid"]]},
+{ch:1,title:"When pressure rises",scenario:"A deadline is close and your mind is full of worry. You still need to act. What is the strongest first move?",verse:["योगस्थः कुरु कर्माणि सङ्गं त्यक्त्वा धनञ्जय","Act with steadiness, letting go of excessive attachment to outcomes.","steady"],choices:[["Calm down and take the next useful step","Reduce the noise, then act on what you control.","steady"],["Keep thinking about everything that might go wrong","Spend your energy predicting every possible failure.","worry"],["Quit because the pressure feels too high","Stop before giving yourself a chance to work through it.","avoid"]]},
+{ch:2,title:"Praise or progress",scenario:"You receive praise for something you built, but you know it still has weaknesses. What should you do next?",verse:["समत्वं योग उच्यते","Steadiness means keeping balance through changing results.","balance"],choices:[["Accept the praise and keep improving","Enjoy feedback without letting it stop your learning.","balance"],["Assume you are already the best","Treat praise as proof that improvement is no longer needed.","ego"],["Ignore all feedback","Reject useful information because it feels uncomfortable.","avoid"]]},
+{ch:2,title:"The angry reply",scenario:"Someone criticizes your work unfairly. You want to answer immediately. What is wiser?",verse:["क्रोधाद्भवति सम्मोहः","Anger can cloud judgment and lead to further confusion.","anger"],choices:[["Pause before replying","Create space between the emotion and your response.","control"],["Reply instantly with an insult","Match anger with anger.","anger"],["Never speak to anyone again","Let one bad interaction control every future interaction.","avoid"]]},
+{ch:3,title:"Work without applause",scenario:"Nobody notices the effort you put into a project. Does the work still have value?",verse:["नियतं कुरु कर्म त्वं कर्म ज्यायो ह्यकर्मणः","Do your required work. Action is better than simply avoiding action.","duty"],choices:[["Yes, useful work still matters","Measure the work by its purpose and quality, not only attention.","duty"],["No, stop unless people notice","Make attention the main reason to continue.","reward"],["Pretend you never cared","Hide your real motivation instead of examining it.","ego"]]},
+{ch:3,title:"Learning from mistakes",scenario:"Your project has a bug. You feel embarrassed because someone else noticed it first. What response helps you grow?",verse:["तस्मादसक्तः सततं कार्यं कर्म समाचर","Keep doing your work without being trapped by attachment.","growth"],choices:[["Fix it and learn from the mistake","Use the bug as information for your next version.","growth"],["Hide the bug","Protect your image instead of improving the project.","ego"],["Give up the project","Treat one mistake as proof the whole effort failed.","avoid"]]},
+{ch:4,title:"Knowledge and action",scenario:"You have read many tutorials but keep delaying your own project. What turns knowledge into progress?",verse:["न हि ज्ञानेन सदृशं पवित्रमिह विद्यते","There is nothing here as clarifying as knowledge, when it is understood and applied.","knowledge"],choices:[["Use what you learned in a small project","Turn understanding into practice.","action"],["Read another ten tutorials first","Keep collecting information without testing it.","delay"],["Copy a project without understanding it","Get a result without building your own understanding.","copy"]]},
+{ch:4,title:"Helping a teammate",scenario:"A teammate is stuck. You know the answer. What helps them learn rather than depend on you?",verse:["श्रद्धावाँल्लभते ज्ञानं","A person with sincere effort and trust gains knowledge.","teaching"],choices:[["Give a hint and explain the idea","Help them reach the answer while keeping them involved.","teaching"],["Do the whole task for them","Finish quickly but remove their practice.","shortcut"],["Tell them to figure everything out alone","Give no support even when a useful explanation is available.","avoid"]]},
+{ch:5,title:"Balance in success",scenario:"You finish a difficult task successfully. You feel proud. How do you keep that success useful?",verse:["विद्याविनयसम्पन्ने ब्राह्मणे गवि हस्तिनि","A wise perspective sees beyond surface differences.","balance"],choices:[["Celebrate, then stay open to learning","Success becomes useful when it does not close your mind.","balance"],["Use the result to prove you are better than others","Turn achievement into comparison.","ego"],["Never feel proud of anything","Reject healthy satisfaction instead of keeping it balanced.","avoid"]]},
+{ch:5,title:"The final decision",scenario:"You have learned from the earlier dilemmas. A new challenge appears with no perfect answer. What principle should guide you?",verse:["स्वधर्मे निधनं श्रेयः परधर्मो भयावहः","Following your own appropriate duty is better than copying another person's path.","duty"],choices:[["Choose the responsible path that fits your role","Use your values, responsibilities, and situation to decide.","duty"],["Copy the most popular choice","Let other people's decisions replace your judgment.","copy"],["Wait for a perfect answer","Avoid action because certainty is impossible.","avoid"]]}
+];
+
+const T={
+en:{start:"Start Quest",next:"Next",prev:"Previous",daily:"Daily Dilemma",begin:"Begin your quest",none:"No decisions yet.",finished:"Quest complete!",again:"Replay this dilemma",xp:"XP",mastery:"Mastery",done:"Dilemmas",streak:"Day streak",duty:"Duty",steady:"Steadiness",balance:"Balance",growth:"Growth",knowledge:"Knowledge",control:"Self-control"},
+hi:{start:"क्वेस्ट शुरू करें",next:"अगला",prev:"पिछला",daily:"आज की दुविधा",begin:"अपनी यात्रा शुरू करें",none:"अभी कोई निर्णय नहीं।",finished:"क्वेस्ट पूरा!",again:"यह दुविधा फिर खेलें",xp:"XP",mastery:"मास्टरी",done:"दुविधाएँ",streak:"दिनों की स्ट्रीक",duty:"कर्तव्य",steady:"स्थिरता",balance:"संतुलन",growth:"विकास",knowledge:"ज्ञान",control:"आत्म-नियंत्रण"},
+hinglish:{start:"Quest Start",next:"Next",prev:"Pehle",daily:"Aaj ki Dilemma",begin:"Apni quest start karo",none:"Abhi koi decision nahi.",finished:"Quest complete!",again:"Is dilemma ko phir khelo",xp:"XP",mastery:"Mastery",done:"Dilemmas",streak:"Day streak",duty:"Kartavya",steady:"Stability",balance:"Balance",growth:"Growth",knowledge:"Gyaan",control:"Self-control"},
+mr:{start:"क्वेस्ट सुरू करा",next:"पुढे",prev:"मागे",daily:"आजची दुविधा",begin:"तुमची यात्रा सुरू करा",none:"अजून निर्णय नाहीत.",finished:"क्वेस्ट पूर्ण!",again:"ही दुविधा पुन्हा खेळा",xp:"XP",mastery:"मास्टरी",done:"दुविधा",streak:"दिवसांची स्ट्रीक",duty:"कर्तव्य",steady:"स्थिरता",balance:"समतोल",growth:"विकास",knowledge:"ज्ञान",control:"स्व-नियंत्रण"}
+};
+
+let lang=localStorage.getItem("gq-lang")||"en";
+let state=JSON.parse(localStorage.getItem("gq-state")||'{"xp":0,"answers":{},"history":[],"streak":0,"lastDay":""}');
+let current=0,answered=false;
+
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem("gq-state",JSON.stringify(state));localStorage.setItem("gq-lang",lang)}
+function t(k){return (T[lang]&&T[lang][k])||T.en[k]||k}
+function today(){return new Date().toISOString().slice(0,10)}
+function renderStats(){ $("xp").textContent=state.xp; $("done").textContent=Object.keys(state.answers).length+"/10"; $("mastery").textContent=Math.round(Object.keys(state.answers).length/10*100)+"%"; $("streak").textContent=state.streak; }
+function renderChapters(){
+$("chapters").innerHTML="";
+for(let c=1;c<=5;c++){let count=DATA.filter(x=>x.ch===c).filter((x,i)=>state.answers[DATA.indexOf(x)]!==undefined).length;
+let b=document.createElement("button");b.className="chapter"+(DATA[current].ch===c?" active":"");b.innerHTML="<span>Chapter "+c+"</span><small>"+count+"/2</small>";b.onclick=()=>{let first=DATA.findIndex(x=>x.ch===c);show(first)};$("chapters").appendChild(b)}
+$("pathProgress").style.width=(Object.keys(state.answers).length/10*100)+"%";
+}
+function renderProfile(){
+const keys=["duty","steady","balance","growth","knowledge","control"];
+const counts={};keys.forEach(k=>counts[k]=0);Object.values(state.answers).forEach(i=>{let k=DATA[i]?.choices.find(x=>x[0]===i)?.[2];if(k&&counts[k]!==undefined)counts[k]++});
+$("profile").innerHTML=keys.map(k=>{let v=Math.min(100,(counts[k]||0)*20);return '<div class="barline">'+(t(k)||k)+'<div><i style="width:'+v+'%"></i></div></div>'}).join("");
+}
+function renderHistory(){
+if(!state.history.length){$("history").innerHTML="<div>"+t("none")+"</div>";return}
+$("history").innerHTML=state.history.slice(-6).reverse().map(h=>'<div><strong>Dilemma '+(h.i+1)+'</strong> · '+h.label+'</div>').join("");
+}
+function renderAchievements(){
+const n=Object.keys(state.answers).length;
+const arr=[["First Step",n>=1,"Complete your first dilemma"],["Seeker",n>=3,"Complete three dilemmas"],["Steady Mind",n>=5,"Reach five completed dilemmas"],["Quest Keeper",n>=10,"Complete the full quest"],["100 XP",state.xp>=100,"Earn 100 XP"]];
+$("achievements").innerHTML=arr.map(a=>'<div class="badge '+(a[1]?"unlocked":"")+'">'+(a[1]?"✓ ":"○ ")+a[0]+'<br><small>'+a[2]+'</small></div>').join("");
+}
+function render(){renderStats();renderChapters();renderProfile();renderHistory();renderAchievements()}
+function show(i){
+current=Math.max(0,Math.min(DATA.length-1,i));answered=state.answers[current]!==undefined;
+const d=DATA[current];$("chapterNo").textContent=d.ch;$("title").textContent=d.title;$("scenario").textContent=d.scenario;
+$("verseBox").hidden=false;$("verseBox").innerHTML='<div class="sanskrit">'+d.verse[0]+'</div><div class="meaning">'+d.verse[1]+'</div>';
+$("choices").innerHTML=d.choices.map((c,n)=>'<button class="choice" data-n="'+n+'"><b>'+c[0]+'</b><span>'+c[1]+'</span></button>').join("");
+$("feedback").hidden=!answered;
+if(answered){const n=state.answers[current];applyAnswer(n,false)}else $("feedback").innerHTML="";
+$("nextBtn").textContent=current===DATA.length-1?t("finished"):t("next");$("prevBtn").textContent=t("prev");render();
+}
+function applyAnswer(n,award=true){
+const d=DATA[current];document.querySelectorAll(".choice").forEach((b,i)=>{b.disabled=true;if(i===n)b.classList.add("good")});
+$("feedback").hidden=false;$("feedback").innerHTML='<strong>'+d.choices[n][0]+'</strong><br>'+d.choices[n][1]+'<br><br><strong>Quest insight:</strong> The strongest choice focuses on responsibility, awareness, or balanced action rather than chasing praise or avoiding the situation.';
+if(award){state.answers[current]=current;state.xp+=10;state.history.push({i:current,label:d.choices[n][0]});if(state.lastDay!==today()){state.streak+=1;state.lastDay=today()}save();render()}
+}
+$("lang").value=lang;$("lang").onchange=e=>{lang=e.target.value;save();show(current)};
+$("startBtn").onclick=()=>show(0);
+$("dailyBtn").onclick=()=>{let i=Math.floor((Date.now()/86400000))%DATA.length;show(i)};
+$("prevBtn").onclick=()=>show(current-1);
+$("nextBtn").onclick=()=>{if(!answered){alert("Choose an answer first.");return} if(current<DATA.length-1)show(current+1);else alert(t("finished")+" Your progress is saved.");};
+$("choices").addEventListener("click",e=>{let b=e.target.closest(".choice");if(!b||answered)return;answered=true;applyAnswer(Number(b.dataset.n))});
+$("startBtn").textContent=t("start");$("dailyBtn").textContent=t("daily");$("nextBtn").textContent=t("next");$("prevBtn").textContent=t("prev");
+render();
+</script>
+</body>
+</html>
