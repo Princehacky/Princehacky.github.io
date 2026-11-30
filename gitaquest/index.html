@@ -79,7 +79,7 @@ footer{text-align:center;color:#737f77;font-size:11px;margin-top:25px}
 </section>
 
 <div class="stats">
-<div class="stat"><b id="xp">0</b><span>XP</span></div><div class="stat"><b id="mastery">0%</b><span>Mastery</span></div><div class="stat"><b id="done">0/10</b><span>Dilemmas</span></div><div class="stat"><b id="streak">0</b><span>Day streak</span></div>
+<div class="stat"><b id="xp">0</b><span>XP</span></div><div class="stat"><b id="mastery">0%</b><span>Mastery</span></div><div class="stat"><b id="done">0/36</b><span>Dilemmas</span></div><div class="stat"><b id="streak">0</b><span>Day streak</span></div>
 </div>
 
 <div class="layout">
@@ -169,14 +169,15 @@ mr:{start:"क्वेस्ट सुरू करा",next:"पुढे",pre
 };
 
 let lang=localStorage.getItem("gq-lang")||"en";
-let state=JSON.parse(localStorage.getItem("gq-state")||'{"xp":0,"answers":{},"history":[],"streak":0,"lastDay":""}');
+let state=JSON.parse(localStorage.getItem("gq-state")||'{"xp":0,"answers":{},"choiceAnswers":{},"history":[],"streak":0,"lastDay":""}');
+state.choiceAnswers=state.choiceAnswers||{};
 let current=0,answered=false;
 
 const $=id=>document.getElementById(id);
 function save(){localStorage.setItem("gq-state",JSON.stringify(state));localStorage.setItem("gq-lang",lang)}
 function t(k){return (T[lang]&&T[lang][k])||T.en[k]||k}
 function today(){return new Date().toISOString().slice(0,10)}
-function renderStats(){ $("xp").textContent=state.xp; $("done").textContent=Object.keys(state.answers).length+"/10"; $("mastery").textContent=Math.round(Object.keys(state.answers).length/36*100)+"%"; $("streak").textContent=state.streak; }
+function renderStats(){ const done=Object.keys(state.answers).length; $("xp").textContent=state.xp; $("done").textContent=done+"/"+DATA.length; $("mastery").textContent=Math.round(done/DATA.length*100)+"%"; $("streak").textContent=state.streak; }
 function renderChapters(){
 $("chapters").innerHTML="";
 for(let c=1;c<=18;c++){let count=DATA.filter(x=>x.ch===c).filter((x,i)=>state.answers[DATA.indexOf(x)]!==undefined).length;
@@ -185,7 +186,7 @@ $("pathProgress").style.width=(Object.keys(state.answers).length/36*100)+"%";
 }
 function renderProfile(){
 const keys=["duty","steady","balance","growth","knowledge","control"];
-const counts={};keys.forEach(k=>counts[k]=0);Object.values(state.answers).forEach(i=>{let k=DATA[i]?.choices.find(x=>x[0]===i)?.[2];if(k&&counts[k]!==undefined)counts[k]++});
+const counts={};keys.forEach(k=>counts[k]=0);Object.entries(state.choiceAnswers).forEach(([i,n])=>{const k=DATA[Number(i)]?.choices[n]?.[2];if(k&&counts[k]!==undefined)counts[k]++});
 $("profile").innerHTML=keys.map(k=>{let v=Math.min(100,(counts[k]||0)*20);return '<div class="barline">'+(t(k)||k)+'<div><i style="width:'+v+'%"></i></div></div>'}).join("");
 }
 function renderHistory(){
@@ -210,7 +211,7 @@ $("nextBtn").textContent=current===DATA.length-1?t("finished"):t("next");$("prev
 function applyAnswer(n,award=true){
 const d=DATA[current];document.querySelectorAll(".choice").forEach((b,i)=>{b.disabled=true;if(i===n)b.classList.add("good")});
 $("feedback").hidden=false;$("feedback").innerHTML='<strong>'+d.choices[n][0]+'</strong><br>'+d.choices[n][1]+'<br><br><strong>Quest insight:</strong> The strongest choice focuses on responsibility, awareness, or balanced action rather than chasing praise or avoiding the situation.';
-if(award){state.answers[current]=current;state.xp+=10;state.history.push({i:current,label:d.choices[n][0]});if(state.lastDay!==today()){state.streak+=1;state.lastDay=today()}save();render()}
+if(award){state.answers[current]=current;state.choiceAnswers[current]=n;state.xp+=10;state.history.push({i:current,label:d.choices[n][0]});if(state.lastDay!==today()){state.streak+=1;state.lastDay=today()}save();render()}
 }
 $("lang").value=lang;$("lang").onchange=e=>{lang=e.target.value;save();show(current)};
 $("startBtn").onclick=()=>show(0);
