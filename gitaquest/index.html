@@ -260,10 +260,13 @@ $("feedback").hidden=false;
 const correctAnswer=escapeHTML(d.choices[best][0]);
 const correctReason=escapeHTML(d.choices[best][1]);
 const verseMeaning=escapeHTML(d.verse[1]);
+const chapterIndexes=DATA.map((item,index)=>item.ch===d.ch?index:-1).filter(index=>index!==-1);
+const chapterComplete=chapterIndexes.every(index=>hasAnswer(index));
+const chapterNote=chapterComplete?' <br><br><strong>Chapter '+d.ch+' complete:</strong> You have finished this chapter\'s dilemmas. Review the choices above before moving to the next chapter.':'';
 if(n===best){
-$("feedback").innerHTML='<strong>'+t("feedbackCorrect")+'</strong><br><b>'+t("bestAnswer")+':</b> '+correctAnswer+'<br><b>'+t("whyBest")+':</b> '+correctReason+'<br><b>'+t("gitaConnection")+':</b> '+verseMeaning;
+$("feedback").innerHTML='<strong>'+t("feedbackCorrect")+'</strong><br><b>'+t("bestAnswer")+':</b> '+correctAnswer+'<br><b>'+t("whyBest")+':</b> '+correctReason+'<br><b>'+t("gitaConnection")+':</b> '+verseMeaning+chapterNote;
 }else{
-$("feedback").innerHTML='<strong>'+t("feedbackReview")+'</strong><br><b>'+t("yourAnswer")+':</b> '+escapeHTML(d.choices[n][0])+'<br><b>'+t("bestAnswer")+':</b> '+correctAnswer+'<br><b>'+t("whyBest")+':</b> '+correctReason+'<br><b>'+t("whySelected")+':</b> '+escapeHTML(d.choices[n][1])+'<br><b>'+t("gitaConnection")+':</b> '+verseMeaning;
+$("feedback").innerHTML='<strong>'+t("feedbackReview")+'</strong><br><b>'+t("yourAnswer")+':</b> '+escapeHTML(d.choices[n][0])+'<br><b>'+t("bestAnswer")+':</b> '+correctAnswer+'<br><b>'+t("whyBest")+':</b> '+correctReason+'<br><b>'+t("whySelected")+':</b> '+escapeHTML(d.choices[n][1])+'<br><b>'+t("gitaConnection")+':</b> '+verseMeaning+chapterNote;
 }
 if(award)render();
 }
