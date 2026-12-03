@@ -4,7 +4,7 @@ const ReviewsAPI = {
         const { data, error } = await supabaseClient
             .from("games")
             .select("*")
-            .order("name");
+            .order("sort_order", { ascending: true });
 
         if (error) {
             throw error;
