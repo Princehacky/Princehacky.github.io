@@ -2,19 +2,19 @@ const app = document.getElementById("app");
 
 async function loadGames() {
     try {
-        app.innerHTML = "<p>Loading games...</p>";
+        app.innerHTML = "<p>Loading sections and projects...</p>";
 
         const games = await ReviewsAPI.getGames();
 
         if (!games || games.length === 0) {
-            app.innerHTML = "<p>No games found.</p>";
+            app.innerHTML = "<p>No review items found.</p>";
             return;
         }
 
         app.innerHTML = games.map(game => `
             <article class="card">
 
-                <h2>${escapeHTML(game.name)}</h2>
+                <h2>${escapeHTML(game.icon || "📌")} ${escapeHTML(game.name)}</h2>
 
                 <p>
                     ${escapeHTML(
@@ -31,11 +31,11 @@ async function loadGames() {
 
     } catch (error) {
 
-        console.error("Failed to load games:", error);
+        console.error("Failed to load review items:", error);
 
         app.innerHTML = `
             <p>
-                Unable to load games right now.
+                Unable to load review items right now.
                 Please try again later.
             </p>
         `;
