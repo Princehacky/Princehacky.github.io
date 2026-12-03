@@ -4,13 +4,13 @@
    PUBLIC GAME REVIEW PAGE
 ========================= */
 
-const itemTitle =
+const gameTitle =
     document.getElementById("item-title");
 
-const itemDescription =
+const gameDescription =
     document.getElementById("item-description");
 
-const itemStats =
+const gameStats =
     document.getElementById("item-stats");
 
 const ratingSummary =
@@ -25,16 +25,16 @@ const reviewsList =
 const formMessage =
     document.getElementById("form-message");
 
-let currentItem = null;
+let currentGame = null;
 let currentReviews = [];
 let reviewSubmitting = false;
 
 
 /* =========================
-   LOAD GAME
+   LOAD REVIEW ITEM
 ========================= */
 
-async function loadItem() {
+async function loadGame() {
 
     try {
 
@@ -46,7 +46,7 @@ async function loadItem() {
             );
 
         const slug =
-            params.get("item");
+            params.get("game");
 
 
         if (!slug) {
@@ -76,11 +76,11 @@ async function loadItem() {
         }
 
 
-        const item =
-            await ReviewsAPI.getItem(slug);
+        const game =
+            await ReviewsAPI.getGame(slug);
 
 
-        if (!item) {
+        if (!game) {
 
             showError(
                 "Review item not found."
@@ -90,19 +90,19 @@ async function loadItem() {
         }
 
 
-        currentItem = item;
+        currentGame = game;
 
 
-        if (itemTitle) {
+        if (gameTitle) {
 
-            itemTitle.textContent =
+            gameTitle.textContent =
                 item.name;
         }
 
 
-        if (itemDescription) {
+        if (gameDescription) {
 
-            itemDescription.textContent =
+            gameDescription.textContent =
                 item.description ||
                 "No description available.";
         }
@@ -122,7 +122,7 @@ async function loadItem() {
         const reviews =
             await ReviewsAPI
                 .getApprovedReviews(
-                    item.id
+                    game.id
                 );
 
 
@@ -203,9 +203,9 @@ function renderStats(reviews) {
         );
 
 
-    if (itemStats) {
+    if (gameStats) {
 
-        itemStats.innerHTML = `
+        gameStats.innerHTML = `
 
             <div class="card">
 
@@ -434,7 +434,7 @@ if (reviewForm) {
             }
 
 
-            if (!currentItem) {
+            if (!currentGame) {
 
                 setFormMessage(
                     "Review item information is still loading."
@@ -601,8 +601,8 @@ if (reviewForm) {
 
                 await ReviewsAPI.submitReview({
 
-                    item_id:
-                        currentItem.id,
+                    game_id:
+                        currentGame.id,
 
                     nickname:
                         nickname,
@@ -680,23 +680,23 @@ function setFormMessage(message) {
 
 function showLoading() {
 
-    if (itemTitle) {
+    if (gameTitle) {
 
-        itemTitle.textContent =
+        gameTitle.textContent =
             "Loading Item...";
     }
 
 
-    if (itemDescription) {
+    if (gameDescription) {
 
-        itemDescription.textContent =
+        gameDescription.textContent =
             "Please wait while we load the item information.";
     }
 
 
-    if (itemStats) {
+    if (gameStats) {
 
-        itemStats.innerHTML = `
+        gameStats.innerHTML = `
             <div class="card">
                 Loading statistics...
             </div>
@@ -731,23 +731,23 @@ function showLoading() {
 
 function showError(message) {
 
-    if (itemTitle) {
+    if (gameTitle) {
 
-        itemTitle.textContent =
+        gameTitle.textContent =
             "Unable to Load Item";
     }
 
 
-    if (itemDescription) {
+    if (gameDescription) {
 
-        itemDescription.textContent =
+        gameDescription.textContent =
             message;
     }
 
 
-    if (itemStats) {
+    if (gameStats) {
 
-        itemStats.innerHTML = "";
+        gameStats.innerHTML = "";
     }
 
 
@@ -892,4 +892,4 @@ function escapeHTML(value) {
    START
 ========================= */
 
-loadItem();
+loadGame();
