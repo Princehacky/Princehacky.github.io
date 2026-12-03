@@ -213,7 +213,8 @@ $("streak").textContent=state.streak;
 function renderChapters(){
 $("chapters").innerHTML="";
 for(let c=1;c<=18;c++){let count=DATA.filter(x=>x.ch===c).filter(x=>hasAnswer(DATA.indexOf(x))).length;
-let b=document.createElement("button");b.className="chapter"+(DATA[current].ch===c?" active":"");b.innerHTML="<span>Chapter "+c+"</span><small>"+count+"/2</small>";b.onclick=()=>{let first=DATA.findIndex(x=>x.ch===c);show(first)};$("chapters").appendChild(b)}
+let complete=count===DATA.filter(x=>x.ch===c).length;
+let b=document.createElement("button");b.className="chapter"+(DATA[current].ch===c?" active":"");b.setAttribute("aria-label","Chapter "+c+(complete?" completed":", "+count+" of 2 completed"));b.innerHTML="<span>Chapter "+c+(complete?" ✓":"")+"</span><small>"+count+"/2</small>";b.onclick=()=>{let first=DATA.findIndex(x=>x.ch===c);show(first)};$("chapters").appendChild(b)}
 $("pathProgress").style.width=(completedCount()/DATA.length*100)+"%";
 }
 function renderProfile(){
