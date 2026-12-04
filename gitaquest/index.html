@@ -192,7 +192,15 @@ let current=0,answered=false;
 const $=id=>document.getElementById(id);
 function save(){localStorage.setItem("gq-state",JSON.stringify(state));localStorage.setItem("gq-lang",lang)}
 function t(k){return (T[lang]&&T[lang][k])||T.en[k]||k}
-function today(){return new Date().toISOString().slice(0,10)}
+function today(){
+const d=new Date();
+return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-");
+}
+function yesterday(){
+const d=new Date();
+d.setDate(d.getDate()-1);
+return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-");
+}
 function hasAnswer(i){
 const answer=state.choiceAnswers[i];
 return Number.isInteger(answer)&&answer>=0&&answer<DATA[i].choices.length;
@@ -249,7 +257,7 @@ state.answers[current]=true;
 state.choiceAnswers[current]=n;
 state.xp+=10;
 state.history.push({i:current,label:d.choices[n][0]});
-if(state.lastDay!==today()){state.streak+=1;state.lastDay=today()}
+const day=today();if(state.lastDay!==day){state.streak=state.lastDay===yesterday()?state.streak+1:1;state.lastDay=day}
 save();
 }
 document.querySelectorAll(".choice").forEach((b,i)=>{
