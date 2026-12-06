@@ -15,7 +15,6 @@
     'Site Announcement',
     'New Project',
     'Project Update',
-    'Wiki Update',
     'Game Update',
     'Community Update',
     'Maintenance',
