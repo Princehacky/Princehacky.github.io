@@ -194,7 +194,7 @@
     controls.className = 'project-controls';
     controls.innerHTML = `
       <label for="project-search">Search projects</label>
-      <input id="project-search" type="search" placeholder="Try cube, wiki, documents..." autocomplete="off">
+      <input id="project-search" type="search" placeholder="Try cube, documents, patterns..." autocomplete="off">
       <div class="project-filters" role="group" aria-label="Project filters">
         <button type="button" class="btn btn-small active-filter" data-filter="all">All</button>
         <button type="button" class="btn btn-small" data-filter="web">Web</button>
@@ -209,7 +209,7 @@
 
     const classify = (card) => {
       const text = card.textContent.toLowerCase();
-      if (text.includes('documents') || text.includes('wiki') || text.includes('pattern')) return 'learning';
+      if (text.includes('documents') || text.includes('pattern')) return 'learning';
       if (text.includes('cube')) return 'tool';
       return 'web';
     };
