@@ -29,7 +29,6 @@ This repository powers my portfolio hosted with GitHub Pages.
 - 🎮 Scratch Projects
 - 📄 Documents Library
 - 🧩 Pattern Generator
-- 🧠 Personal Wiki
 - 🤖 AI Research Notes
 - 📱 Mobile Friendly
 - ⚡ Fast Loading
