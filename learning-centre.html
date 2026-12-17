@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ICSO Learning Centre | PrinceHacky</title>
+  <meta name="description" content="PrinceHacky Class 7 ICSO Learning Centre. Review lessons, fix exam mistakes, practise Olympiad questions and track your progress.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://princehacky.github.io/learning-centre.html">
+  <link rel="icon" href="/favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="css/learning-centre.css">
+  <script src="script.js" defer></script>
+  <script src="js/icso-learning.js" defer></script>
+</head>
+<body class="dark-mode">
+  <a class="skip-link" href="#main">Skip to learning content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-title learning-brand" href="index.html">PUS | Prince U. Shah</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Toggle navigation">☰</button>
+      <nav id="main-nav" class="site-nav" aria-label="Primary">
+        <ul>
+          <li><a class="nav-link" href="index.html">Home</a></li>
+          <li><a class="nav-link" href="index.html#projects">Projects</a></li>
+          <li><a class="nav-link" href="learning-centre.html" aria-current="page">Learning Centre</a></li>
+          <li><a class="nav-link" href="about.html">About</a></li>
+        </ul>
+      </nav>
+      <button id="theme-toggle" class="btn btn-small" type="button" aria-label="Toggle color theme">Toggle Theme</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="icso-hero">
+      <div class="container">
+        <p class="icso-eyebrow">PRINCEHACKY LEARNING CENTRE · CLASS 7</p>
+        <div class="icso-hero-grid">
+          <div>
+            <p class="icso-kicker">SOF International Computer Science Olympiad</p>
+            <h1>Your ICSO Learning Journey</h1>
+            <p class="icso-lead">Learn the idea. Practise it. Check your mistakes. Try again. This centre brings your lessons, Set B paper review and next study steps into one place.</p>
+            <div class="icso-actions">
+              <a class="btn btn-primary" href="#mistake-bank">Fix my mistakes</a>
+              <a class="btn btn-small icso-btn-secondary" href="#lessons">Open lessons</a>
+            </div>
+          </div>
+          <aside class="icso-score-panel" aria-label="Your recorded preparation">
+            <span class="icso-panel-label">RECORDED LESSON TESTS</span>
+            <strong class="icso-big-score">84<span>/90</span></strong>
+            <span class="icso-score-caption">93.3% across Lessons 1–9</span>
+            <div class="icso-score-track"><span style="width:93.33%"></span></div>
+            <p>These are your chapter-test scores, not your official Olympiad result.</p>
+          </aside>
+        </div>
+        <div class="icso-stat-grid">
+          <article class="icso-stat"><span>Paper review estimate</span><strong>40/60</strong><small>66.7% · Set B</small></article>
+          <article class="icso-stat"><span>Final ticks checked</span><strong>45/50</strong><small>5 questions had no final tick</small></article>
+          <article class="icso-stat"><span>AI, Robotics and IT</span><strong>5/5</strong><small>Full marks in this section</small></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="dashboard">
+      <div class="container">
+        <div class="icso-section-heading">
+          <div><p class="icso-eyebrow">YOUR DASHBOARD</p><h2>Preparation at a glance</h2></div>
+          <p>Your saved checkboxes and best practice score stay in this browser. Nothing is uploaded to the website database.</p>
+        </div>
+        <div class="icso-dashboard-grid">
+          <article class="icso-card">
+            <h3>Set B paper review</h3>
+            <div class="icso-inline-score"><strong>40/60</strong><span>provisional self-check</span></div>
+            <div class="icso-progress"><span style="width:66.67%"></span></div>
+            <p>34 of your 45 final selections were correct. The Achievers section carries 3 marks per question, so its mistakes have a larger effect.</p>
+            <p class="icso-note">This is not an official SOF score. It is based on the visible final ticks in your uploaded paper and a question-by-question review.</p>
+          </article>
+          <article class="icso-card">
+            <h3>Section breakdown</h3>
+            <div class="icso-section-row"><span>Logical Reasoning</span><strong>7 / 10</strong></div>
+            <div class="icso-progress"><span style="width:70%"></span></div>
+            <div class="icso-section-row"><span>Computer Science</span><strong>19 / 30</strong></div>
+            <div class="icso-progress"><span style="width:63.33%"></span></div>
+            <div class="icso-section-row"><span>AI, Robotics and IT</span><strong>5 / 5</strong></div>
+            <div class="icso-progress"><span style="width:100%"></span></div>
+            <div class="icso-section-row"><span>Achievers</span><strong>9 / 15</strong></div>
+            <div class="icso-progress"><span style="width:60%"></span></div>
+          </article>
+          <article class="icso-card">
+            <h3>Your live learning progress</h3>
+            <div class="icso-inline-score"><strong id="lesson-progress-count">0/11</strong><span>lessons marked revised</span></div>
+            <div class="icso-progress"><span id="lesson-progress-bar" style="width:0%"></span></div>
+            <p id="lesson-progress-message" aria-live="polite">Open a lesson and mark it revised after you can explain the key ideas yourself.</p>
+            <a href="#lessons" class="icso-text-link">Go to lesson list ↓</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="mistake-bank">
+      <div class="container">
+        <div class="icso-section-heading">
+          <div><p class="icso-eyebrow">PERSONAL ERROR NOTEBOOK</p><h2>Fix the mistakes from your paper</h2></div>
+          <p>Each card shows your selected option, the corrected answer and the idea to remember. Mark a card reviewed after you understand the reason.</p>
+        </div>
+        <div class="icso-warning-note"><strong>Answer-key note:</strong> This is an independent Set B review, not an official Set B answer key. The SOF answer-key page currently lists ICSO Set A. Compare this review with your official result or school answer sheet when available.</div>
+        <p class="icso-note">No final tick counted: Q11, Q15, Q18, Q21 and Q30. These five questions are treated as unanswered in this review.</p>
+        <div class="icso-filter-row">
+          <label for="mistake-search">Find a mistake</label>
+          <input id="mistake-search" type="search" placeholder="Search clock, Excel, HTML, PowerPoint..." autocomplete="off">
+          <span id="mistake-count" class="icso-muted" aria-live="polite">11 paper questions</span>
+        </div>
+        <div id="mistake-list" class="icso-mistake-grid"></div>
+
+        <h3 class="icso-subheading">Earlier lesson-test mistakes to keep in mind</h3>
+        <div id="lesson-mistake-list" class="icso-mistake-grid"></div>
+        <p class="icso-privacy-note">Your review checkmarks are saved locally on this device using browser storage. They are not shared with other visitors.</p>
+      </div>
+    </section>
+
+    <section class="section" id="lessons">
+      <div class="container">
+        <div class="icso-section-heading">
+          <div><p class="icso-eyebrow">THE COURSE MAP</p><h2>Lessons 1–11</h2></div>
+          <p>Lessons 1–9 show your recorded test results. Lessons 10–11 are the next chapters in the workbook sequence.</p>
+        </div>
+        <div class="icso-filter-row">
+          <label for="lesson-search">Search lessons</label>
+          <input id="lesson-search" type="search" placeholder="Search memory, Word, Scratch, AI..." autocomplete="off">
+          <div class="icso-filter-buttons" role="group" aria-label="Filter lessons">
+            <button type="button" class="btn btn-small active-filter" data-lesson-filter="all">All</button>
+            <button type="button" class="btn btn-small icso-btn-secondary" data-lesson-filter="computer">Computer Science</button>
+            <button type="button" class="btn btn-small icso-btn-secondary" data-lesson-filter="ai">AI and IT</button>
+          </div>
+        </div>
+        <div id="lesson-list" class="icso-lesson-grid"></div>
+        <p class="icso-note">The chapter map follows the Class 7 ICSO workbook sequence. The official syllabus also includes verbal and non-verbal reasoning, plus higher-order questions drawn from Computer Science and AI/IT.</p>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="reasoning">
+      <div class="container">
+        <div class="icso-section-heading">
+          <div><p class="icso-eyebrow">SECTION 1</p><h2>Logical Reasoning playbook</h2></div>
+          <p>Your paper shows that reasoning needs regular practice, especially when a question has several steps.</p>
+        </div>
+        <div class="icso-topic-grid">
+          <article class="icso-topic-card"><span>01</span><h3>Clock angles</h3><p>Use 30° per hour mark and 0.5° per minute for the hour hand. Find the smaller angle before adding results.</p></article>
+          <article class="icso-topic-card"><span>02</span><h3>Figure analogy</h3><p>Compare shape, fill, direction and position separately. Test reflection or rotation before choosing.</p></article>
+          <article class="icso-topic-card"><span>03</span><h3>Family relations</h3><p>Rewrite the sentence as a small family tree. Start from the person named after “of”.</p></article>
+          <article class="icso-topic-card"><span>04</span><h3>Mirror images</h3><p>A vertical mirror swaps left and right. It does not swap top and bottom.</p></article>
+          <article class="icso-topic-card"><span>05</span><h3>Direction sense</h3><p>Draw a compass. Mark every turn and movement in order. Do not solve all turns in your head.</p></article>
+          <article class="icso-topic-card"><span>06</span><h3>Cube nets and patterns</h3><p>Track opposite faces and repeated shapes. Check every option against the same folding or pattern rule.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="achievers">
+      <div class="container">
+        <div class="icso-section-heading">
+          <div><p class="icso-eyebrow">SECTION 4 · HIGHER-ORDER THINKING</p><h2>Achievers strategy</h2></div>
+          <p>These questions are worth 3 marks each in your Class 7 paper. Read the whole question before looking at the options.</p>
+        </div>
+        <div class="icso-card icso-achievers-card">
+          <div>
+            <h3>Use the 3-step check</h3>
+            <ol class="icso-number-list">
+              <li>Identify the exact feature or command being tested.</li>
+              <li>Trace the steps or output yourself. Do not choose an option only because its words look familiar.</li>
+              <li>Check every part of the option. One incorrect step makes the whole option incorrect.</li>
+            </ol>
+          </div>
+          <div class="icso-achievers-focus">
+            <strong>Priority topics from your paper</strong>
+            <span>HTML comments, line breaks and superscript</span>
+            <span>PowerPoint Custom Slide Show settings</span>
+            <span>Word and PowerPoint ribbon groups</span>
+            <span>Excel date filtering and Timelines</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="practice">
+      <div class="container">
+        <div class="icso-section-heading">
+          <div><p class="icso-eyebrow">ACTIVE RECALL</p><h2>Quick practice test</h2></div>
+          <p>Try these fresh questions without opening your notes. Submit once you have answered all questions.</p>
+        </div>
+        <form id="icso-quiz" class="icso-quiz-form">
+          <div id="quiz-questions"></div>
+          <div class="icso-quiz-actions">
+            <button class="btn btn-primary" type="submit">Check my answers</button>
+            <button class="btn btn-small icso-btn-secondary" type="button" id="quiz-reset">Try again</button>
+            <span id="quiz-best" class="icso-muted">Best score: not attempted</span>
+          </div>
+        </form>
+        <div id="quiz-results" class="icso-quiz-results" aria-live="polite" tabindex="-1"></div>
+      </div>
+    </section>
+
+    <section class="section" id="study-plan">
+      <div class="container">
+        <div class="icso-section-heading">
+          <div><p class="icso-eyebrow">NEXT STEPS</p><h2>Your 7-session revision plan</h2></div>
+          <p>Finish one session at a time. Each session has a clear outcome. Tick it after completing the work.</p>
+        </div>
+        <div id="study-plan-list" class="icso-plan-grid"></div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="method">
+      <div class="container">
+        <div class="icso-section-heading">
+          <div><p class="icso-eyebrow">HOW TO STUDY</p><h2>The Prince practice cycle</h2></div>
+          <p>Use this same loop for every topic so you build understanding instead of memorising answer letters.</p>
+        </div>
+        <div class="icso-cycle-grid">
+          <article><span>1</span><h3>Learn</h3><p>Read one short explanation. Write the rule in your own words.</p></article>
+          <article><span>2</span><h3>Practise</h3><p>Solve a few easy questions, then try application questions.</p></article>
+          <article><span>3</span><h3>Explain</h3><p>Say why the correct option works and why one distractor is wrong.</p></article>
+          <article><span>4</span><h3>Revisit</h3><p>Return to mistakes after a gap. Mark the topic revised only when you can solve it alone.</p></article>
+        </div>
+        <div class="icso-final-note">
+          <h3>Your target for the next mock test</h3>
+          <strong>50 / 60</strong>
+          <p>First repair the 11 paper mistakes, then revise Lessons 10–11 and take a new timed paper. Your earlier 84/90 lesson-test record shows strong chapter recall. Now practise applying it across mixed questions.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer-thanks">Built as a student learning project by PrinceHacky.</p>
+      <p>ICSO Learning Centre · Class 7 · 2026–27</p>
+      <div class="footer-links">
+        <a href="index.html">Portfolio</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="https://sofworld.org/icso/class-7/icso-syllabus/icso-syllabus-class-7" target="_blank" rel="noopener noreferrer">SOF Class 7 syllabus</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
