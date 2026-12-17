@@ -28,6 +28,7 @@
     }
     updateDashboard();
     updateBestScore();
+    updateMistakeCount();
   }
 
   function announce(message) {
