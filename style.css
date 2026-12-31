@@ -753,6 +753,10 @@ body.new-year-theme:not(.dark-mode) {
   display: none;
 }
 
+.new-year-countdown[hidden] {
+  display: none;
+}
+
 .new-year-event-inner {
   position: relative;
   z-index: 1;
