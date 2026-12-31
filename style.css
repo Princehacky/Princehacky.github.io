@@ -712,3 +712,224 @@ body:not(.dark-mode) .site-footer a {
     align-items: flex-start;
   }
 }
+
+
+/* New Year celebration theme, active on 31 Dec 2026 and 1 Jan 2027 (IST). */
+body.new-year-theme.dark-mode {
+  --bg: #080d1b;
+  --surface: #111a2d;
+  --surface-alt: #0c1425;
+  --text: #f7f2e8;
+  --muted: #c2c8d7;
+  --primary: #d6ad5c;
+  --primary-hover: #edca80;
+  --border: #34415d;
+  --focus: #ffe3a0;
+}
+
+body.new-year-theme:not(.dark-mode) {
+  --bg: #faf7ef;
+  --surface: #fffdf8;
+  --surface-alt: #f2ecdf;
+  --text: #25243a;
+  --muted: #625e70;
+  --primary: #9a6b19;
+  --primary-hover: #805512;
+  --border: #ded1b5;
+  --focus: #805512;
+}
+
+.new-year-event {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(1.2rem, 3vw, 2rem) 0;
+  background:
+    radial-gradient(ellipse at 12% 20%, rgba(104, 75, 190, 0.24), transparent 42%),
+    radial-gradient(ellipse at 88% 78%, rgba(214, 173, 92, 0.16), transparent 38%),
+    #0b1020;
+}
+
+.new-year-event[hidden] {
+  display: none;
+}
+
+.new-year-event-inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(280px, 0.95fr);
+  align-items: center;
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  padding: clamp(1.2rem, 3vw, 2rem);
+  border: 1px solid rgba(232, 197, 125, 0.42);
+  border-radius: 1.15rem;
+  background: linear-gradient(130deg, rgba(22, 28, 52, 0.96), rgba(20, 19, 41, 0.94));
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.25), 0 0 32px rgba(168, 131, 61, 0.08);
+}
+
+.new-year-copy {
+  min-width: 0;
+}
+
+.new-year-eyebrow {
+  margin: 0 0 0.45rem;
+  color: #e6c47e !important;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+}
+
+.new-year-copy h2 {
+  margin: 0 0 0.55rem;
+  color: #ffe3a5 !important;
+  text-align: left;
+  font-size: clamp(1.7rem, 3vw, 2.45rem);
+  line-height: 1.15;
+}
+
+.new-year-copy > p:last-child {
+  max-width: 34rem;
+  margin: 0;
+  color: #d1d5e2 !important;
+}
+
+.new-year-clock-wrap {
+  min-width: 0;
+}
+
+.new-year-countdown {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+
+.new-year-time-unit {
+  min-width: 0;
+  padding: 0.85rem 0.3rem 0.75rem;
+  border: 1px solid rgba(232, 197, 125, 0.28);
+  border-radius: 0.8rem;
+  background: rgba(8, 13, 28, 0.65);
+  text-align: center;
+}
+
+.new-year-time-unit span:first-child {
+  display: block;
+  color: #ffe0a0;
+  font-size: clamp(1.45rem, 2.8vw, 2.15rem);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+}
+
+.new-year-time-unit span:last-child {
+  display: block;
+  margin-top: 0.35rem;
+  color: #c7cadd;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.new-year-time-note {
+  margin: 0.65rem 0 0;
+  color: #c4c6d4;
+  font-size: 0.78rem;
+  text-align: center;
+}
+
+body.new-year-theme.dark-mode .site-header,
+body.new-year-theme.dark-mode .site-footer {
+  background: #090e1b;
+  border-color: #39435d;
+}
+
+body.new-year-theme.dark-mode .site-title,
+body.new-year-theme.dark-mode .section h2 {
+  color: #e8c77e;
+}
+
+body.new-year-theme:not(.dark-mode) .site-header,
+body.new-year-theme:not(.dark-mode) .site-footer {
+  background: #f2ecdf;
+  border-color: #ded1b5;
+}
+
+body.new-year-theme:not(.dark-mode) .site-title,
+body.new-year-theme:not(.dark-mode) .section h2 {
+  color: #8a611c;
+}
+
+body.new-year-theme .home {
+  background:
+    radial-gradient(ellipse at 15% 20%, rgba(115, 85, 193, 0.22), transparent 40%),
+    radial-gradient(ellipse at 85% 80%, rgba(214, 173, 92, 0.16), transparent 38%),
+    linear-gradient(145deg, #11182d, #17142b);
+}
+
+body.new-year-theme:not(.dark-mode) .home {
+  background:
+    radial-gradient(ellipse at 15% 20%, rgba(139, 112, 191, 0.12), transparent 42%),
+    radial-gradient(ellipse at 85% 80%, rgba(198, 155, 73, 0.15), transparent 38%),
+    linear-gradient(145deg, #f5eddf, #fffaf0);
+}
+
+body.new-year-theme.dark-mode .home h2 {
+  color: #ffe1a0;
+}
+
+body.new-year-theme .btn-primary {
+  border-color: #e8c77e;
+  background: linear-gradient(135deg, #e8c77e, #c4933e);
+  color: #171426;
+}
+
+body.new-year-theme .btn-primary:hover {
+  background: linear-gradient(135deg, #f3d99d, #d6aa5f);
+  color: #171426;
+}
+
+body.new-year-theme .card:hover {
+  border-color: rgba(214, 173, 92, 0.7);
+}
+
+@media (max-width: 760px) {
+  .new-year-event-inner {
+    grid-template-columns: 1fr;
+    gap: 1.1rem;
+  }
+
+  .new-year-copy h2 {
+    text-align: center;
+  }
+
+  .new-year-copy,
+  .new-year-copy > p:last-child {
+    text-align: center;
+  }
+
+  .new-year-eyebrow {
+    text-align: center;
+  }
+}
+
+@media (max-width: 380px) {
+  .new-year-countdown {
+    gap: 0.35rem;
+  }
+
+  .new-year-time-unit {
+    padding-inline: 0.15rem;
+  }
+
+  .new-year-time-unit span:last-child {
+    font-size: 0.6rem;
+    letter-spacing: 0.04em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .new-year-event-inner {
+    scroll-behavior: auto;
+  }
+}
