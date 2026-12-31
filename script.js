@@ -68,6 +68,89 @@
     });
   }
 
+
+  const currentYear = document.getElementById('current-year');
+  if (currentYear) currentYear.textContent = String(new Date().getFullYear());
+
+  const initNewYearEvent = () => {
+    const event = document.getElementById('new-year-event');
+    if (!event) return;
+
+    const countdown = document.getElementById('new-year-countdown');
+    const title = document.getElementById('new-year-title');
+    const message = document.getElementById('new-year-message');
+    const timeNote = event.querySelector('.new-year-time-note');
+    const values = {
+      days: event.querySelector('[data-countdown-value="days"]'),
+      hours: event.querySelector('[data-countdown-value="hours"]'),
+      minutes: event.querySelector('[data-countdown-value="minutes"]'),
+      seconds: event.querySelector('[data-countdown-value="seconds"]')
+    };
+
+    // Fixed IST timestamps keep every visitor on the same New Year moment.
+    const celebrationStarts = new Date('2026-12-31T00:00:00+05:30').getTime();
+    const newYearMoment = new Date('2027-01-01T00:00:00+05:30').getTime();
+    const celebrationEnds = new Date('2027-01-02T00:00:00+05:30').getTime();
+    let countdownTimer = null;
+
+    const hideEvent = () => {
+      body.classList.remove('new-year-theme');
+      event.hidden = true;
+      if (countdownTimer !== null) {
+        window.clearInterval(countdownTimer);
+        countdownTimer = null;
+      }
+    };
+
+    const updateCountdown = () => {
+      const now = Date.now();
+
+      if (now < celebrationStarts || now >= celebrationEnds) {
+        hideEvent();
+        return false;
+      }
+
+      body.classList.add('new-year-theme');
+      event.hidden = false;
+
+      if (now >= newYearMoment) {
+        title.textContent = 'Happy New Year 2027!';
+        message.textContent = 'Wishing you a year full of new ideas, meaningful projects, and great learning. Thanks for being part of PrinceHacky.';
+        if (countdown) countdown.hidden = true;
+        if (timeNote) timeNote.textContent = 'Welcome to 2027 · India Standard Time';
+        return true;
+      }
+
+      title.textContent = 'Counting down to 2027';
+      message.textContent = 'A fresh year means new ideas, new projects, and more things to learn. Let’s welcome it together.';
+      if (countdown) countdown.hidden = false;
+      if (timeNote) timeNote.textContent = 'New Year in India · IST (UTC+5:30)';
+
+      const totalSeconds = Math.max(0, Math.floor((newYearMoment - now) / 1000));
+      const parts = {
+        days: Math.floor(totalSeconds / 86400),
+        hours: Math.floor((totalSeconds % 86400) / 3600),
+        minutes: Math.floor((totalSeconds % 3600) / 60),
+        seconds: totalSeconds % 60
+      };
+
+      Object.entries(parts).forEach(([unit, value]) => {
+        if (values[unit]) values[unit].textContent = String(value).padStart(2, '0');
+      });
+
+      return true;
+    };
+
+    if (!updateCountdown()) return;
+
+    countdownTimer = window.setInterval(() => {
+      if (!updateCountdown() && countdownTimer !== null) {
+        window.clearInterval(countdownTimer);
+        countdownTimer = null;
+      }
+    }, 1000);
+  };
+
   const sectionMap = new Map();
   navLinks.forEach((link) => {
     const id = link.getAttribute('href')?.replace('#', '');
@@ -248,6 +331,7 @@
     apply();
   };
 
+  initNewYearEvent();
   addTerminal();
   addProjectFilters();
 })();
